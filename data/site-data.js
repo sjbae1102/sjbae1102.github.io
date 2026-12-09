@@ -163,7 +163,7 @@ const SITE_DATA = {
         id: 'conf-kscc-intl-2026',
         date: 'Dec 04, 2026',
         textEn: 'KSCC International Conference 2026',
-        textKo: '한국기후변화학회 2026년 국제학술대회',
+        textKo: 'KSCC International Conference 2026',
         presentationType: 'Oral',
       },
       {
@@ -427,7 +427,7 @@ const SITE_DATA = {
       content:
         '**Oral presentation at KSCC International Conference 2026** — Dec 2–4, 2026 at **ICC Jeju** (제주국제컨벤션센터), Seogwipo, Jeju, Korea. I presented orally in session **Greenhouse Gas Inventory 2** on Dec 4, 2026 on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, **Jungho Im**).',
       contentKo:
-        '**한국기후변화학회 2026년 국제학술대회 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
+        '**KSCC International Conference 2026 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
       image: 'news/kscc2026.jpg',
     },
     {
