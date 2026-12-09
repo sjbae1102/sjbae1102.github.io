@@ -2,6 +2,51 @@
 // thumbnail이 없으면 자동으로 생성됩니다
 const externalNewsData = [
     {
+        url: 'https://www.whitenews.kr/news/articleView.html?idxno=13645',
+        title: '우주항공청, ‘2026 스페이스 해커톤’ 결선 개최…울산과기원·아주대·UST 대상',
+        thumbnail: 'external-news/space-hackathon-2026.jpg',
+        outlet: 'White News',
+        outletKo: '화이트뉴스',
+        date: '2026.11.26',
+        coverage: [
+            {
+                outlet: 'THE SCALEUP',
+                outletKo: '더스케일업',
+                url: 'https://www.thescaleup.co.kr/news/articleView.html?idxno=1584',
+            },
+            {
+                outlet: 'Yonhap News',
+                outletKo: '연합뉴스',
+                url: 'https://www.yna.co.kr/view/AKR20261126183400017',
+            },
+            {
+                outlet: 'Veritas Alpha',
+                outletKo: '베리타스알파',
+                url: 'https://www.veritas-a.com/news/articleView.html?idxno=640193',
+            },
+            {
+                outlet: 'E-News Today',
+                outletKo: '이뉴스투데이',
+                url: 'https://www.enewstoday.co.kr/news/articleView.html?idxno=2498956',
+            },
+            {
+                outlet: 'Hankyung Ilbo',
+                outletKo: '한경일보',
+                url: 'https://www.hkilbo.kr/news/articleView.html?idxno=147454',
+            },
+            {
+                outlet: 'Gyeongsang National University',
+                outletKo: '경상국립대학교',
+                url: 'https://www.gnu.ac.kr/main/na/ntt/selectNttInfo.do?mi=1289&nttSn=9604901',
+            },
+            {
+                outlet: 'NDN News',
+                outletKo: '엔디엔뉴스',
+                url: 'https://www.ndnnews.co.kr/news/articleView.html?idxno=1140084',
+            },
+        ],
+    },
+    {
         url: 'https://web.archive.org/web/20260117134945/https://news.unist.ac.kr/kor/20250601/',
         title: '[UNIST뉴스] 시간 단위로 광합성량을 예측하는 AI 모델 개발',
         thumbnail: 'external-news/unist-news1.jpg',

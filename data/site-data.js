@@ -4,7 +4,7 @@
  * Edit this file only; pages render via js/site-render.js.
  */
 const SITE_DATA = {
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
   copyrightYear: 2026,
 
   /** Home hero (index.html, rendered by js/home.js) */
@@ -160,6 +160,13 @@ const SITE_DATA = {
   conferences: {
     international: [
       {
+        id: 'conf-kscc-intl-2026',
+        date: 'Dec 04, 2026',
+        textEn: 'KSCC International Conference 2026',
+        textKo: 'KSCC International Conference 2026',
+        presentationType: 'Oral',
+      },
+      {
         id: 'conf-acm2026',
         date: 'Oct 13, 2026',
         textEn: '5th Asian Conference on Meteorology (ACM2026)',
@@ -294,6 +301,19 @@ const SITE_DATA = {
   about: {
     awards: [
       {
+        id: 'award-space-hackathon-2026',
+        year: '2026',
+        titleEn: "KASA Administrator's Award (Grand Prize)",
+        titleKo: '우주항공청장상(대상)',
+        eventEn:
+          '2026 Space Hackathon — [Track 1] Satellite Big Data Application Ideas',
+        eventKo: '2026 스페이스 해커톤 — [부문 1] 위성정보 빅데이터 활용 아이디어',
+        orgEn: 'Korea AeroSpace Administration (KASA)',
+        orgKo: '우주항공청(KASA)',
+        prizeEn: '₩5,000,000',
+        prizeKo: '500만원',
+      },
+      {
         id: 'award-nier-2026',
         year: '2026',
         titleEn: "NIER President's Award",
@@ -401,6 +421,24 @@ const SITE_DATA = {
   },
 
   news: [
+    {
+      id: 'news-kscc-intl-2026-oral',
+      date: 'Dec 04, 2026',
+      content:
+        '**Oral presentation at KSCC International Conference 2026** — Dec 2–4, 2026 at **ICC Jeju** (제주국제컨벤션센터), Seogwipo, Jeju, Korea. I presented orally in session **Greenhouse Gas Inventory 2** on Dec 4, 2026 on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, **Jungho Im**).',
+      contentKo:
+        '**KSCC International Conference 2026 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
+      image: 'news/kscc2026.jpg',
+    },
+    {
+      id: 'news-space-hackathon-2026',
+      date: 'Nov 26, 2026',
+      content:
+        "I was honored to receive the **Grand Prize (KASA Administrator's Award) at the 2026 Space Hackathon** in **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
+      contentKo:
+        '**2026 스페이스 해커톤 대상(우주항공청장상) 수상** — **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 상금 **500만원**을 수상했습니다. **우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(**경상국립대학교**, **진주시**).',
+      image: 'news/space-hackathon-2026.jpg',
+    },
     {
       id: 'news-geoai-fall-2026-oral',
       date: 'Nov 05, 2026',
