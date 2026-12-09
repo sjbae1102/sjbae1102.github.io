@@ -418,7 +418,7 @@ const SITE_DATA = {
   news: [
     {
       id: 'news-space-hackathon-2026',
-      date: 'Nov 2026',
+      date: 'Nov 26, 2026',
       content:
         "I was honored to receive the **Grand Prize (KASA Administrator's Award)** at the **2026 Space Hackathon** — **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
       contentKo:
