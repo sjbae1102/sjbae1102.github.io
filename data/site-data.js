@@ -420,9 +420,9 @@ const SITE_DATA = {
       id: 'news-space-hackathon-2026',
       date: 'Nov 26, 2026',
       content:
-        "I was honored to receive the **Grand Prize (KASA Administrator's Award)** at the **2026 Space Hackathon** — **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
+        "I was honored to receive the **Grand Prize (KASA Administrator's Award) at the 2026 Space Hackathon** in **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
       contentKo:
-        '**우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(공동: **경상국립대학교**, **진주시**)의 **2026 스페이스 해커톤** **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 **우주항공청장상(대상)** 및 상금 **500만원**을 수상했습니다.',
+        '**2026 스페이스 해커톤 대상(우주항공청장상) 수상** — **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 상금 **500만원**을 수상했습니다. **우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(**경상국립대학교**, **진주시**).',
       image: 'news/space-hackathon-2026.jpg',
     },
     {
