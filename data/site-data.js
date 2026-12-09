@@ -160,6 +160,13 @@ const SITE_DATA = {
   conferences: {
     international: [
       {
+        id: 'conf-kscc-intl-2026',
+        date: 'Dec 04, 2026',
+        textEn: 'KSCC International Conference 2026',
+        textKo: '한국기후변화학회 2026년 국제학술대회',
+        presentationType: 'Oral',
+      },
+      {
         id: 'conf-acm2026',
         date: 'Oct 13, 2026',
         textEn: '5th Asian Conference on Meteorology (ACM2026)',
@@ -301,10 +308,8 @@ const SITE_DATA = {
         eventEn:
           '2026 Space Hackathon — [Track 1] Satellite Big Data Application Ideas',
         eventKo: '2026 스페이스 해커톤 — [부문 1] 위성정보 빅데이터 활용 아이디어',
-        orgEn:
-          'Korea AeroSpace Administration (KASA); Korea Aerospace Research Institute (KARI); Gyeongsang National University; Jinju City',
-        orgKo:
-          '우주항공청(KASA); 한국항공우주연구원(KARI); 경상국립대학교; 진주시',
+        orgEn: 'Korea AeroSpace Administration (KASA)',
+        orgKo: '우주항공청(KASA)',
         prizeEn: '₩5,000,000',
         prizeKo: '500만원',
       },
@@ -416,6 +421,15 @@ const SITE_DATA = {
   },
 
   news: [
+    {
+      id: 'news-kscc-intl-2026-oral',
+      date: 'Dec 04, 2026',
+      content:
+        '**Oral presentation at KSCC International Conference 2026** — Dec 2–4, 2026 at **ICC Jeju** (제주국제컨벤션센터), Seogwipo, Jeju, Korea. I presented orally in session **Greenhouse Gas Inventory 2** on Dec 4, 2026 on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, **Jungho Im**).',
+      contentKo:
+        '**한국기후변화학회 2026년 국제학술대회 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
+      image: 'news/kscc2026.jpg',
+    },
     {
       id: 'news-space-hackathon-2026',
       date: 'Nov 26, 2026',
