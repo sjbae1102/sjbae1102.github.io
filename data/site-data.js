@@ -4,7 +4,7 @@
  * Edit this file only; pages render via js/site-render.js.
  */
 const SITE_DATA = {
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
   copyrightYear: 2026,
 
   /** Home hero (index.html, rendered by js/home.js) */
@@ -294,6 +294,21 @@ const SITE_DATA = {
   about: {
     awards: [
       {
+        id: 'award-space-hackathon-2026',
+        year: '2026',
+        titleEn: "KASA Administrator's Award (Grand Prize)",
+        titleKo: '우주항공청장상(대상)',
+        eventEn:
+          '2026 Space Hackathon — [Track 1] Satellite Big Data Application Ideas',
+        eventKo: '2026 스페이스 해커톤 — [부문 1] 위성정보 빅데이터 활용 아이디어',
+        orgEn:
+          'Korea AeroSpace Administration (KASA); Korea Aerospace Research Institute (KARI); Gyeongsang National University; Jinju City',
+        orgKo:
+          '우주항공청(KASA); 한국항공우주연구원(KARI); 경상국립대학교; 진주시',
+        prizeEn: '₩5,000,000',
+        prizeKo: '500만원',
+      },
+      {
         id: 'award-nier-2026',
         year: '2026',
         titleEn: "NIER President's Award",
@@ -401,6 +416,15 @@ const SITE_DATA = {
   },
 
   news: [
+    {
+      id: 'news-space-hackathon-2026',
+      date: 'Nov 2026',
+      content:
+        "I was honored to receive the **Grand Prize (KASA Administrator's Award)** at the **2026 Space Hackathon** — **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
+      contentKo:
+        '**우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(공동: **경상국립대학교**, **진주시**)의 **2026 스페이스 해커톤** **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 **우주항공청장상(대상)** 및 상금 **500만원**을 수상했습니다.',
+      image: 'news/space-hackathon-2026.jpg',
+    },
     {
       id: 'news-geoai-fall-2026-oral',
       date: 'Nov 05, 2026',

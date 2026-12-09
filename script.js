@@ -567,6 +567,13 @@ function parseDate(dateString) {
             return new Date(year, month, day);
         }
     }
+    if (parts.length === 2) {
+        const month = months[parts[0]];
+        const year = parseInt(parts[1]);
+        if (month !== undefined && !isNaN(year)) {
+            return new Date(year, month + 1, 0);
+        }
+    }
     
     return new Date(0); // 파싱 실패 시 최소 날짜 반환
 }
@@ -574,6 +581,19 @@ function parseDate(dateString) {
 function formatNewsDate(dateString) {
     if (currentLang !== 'ko') {
         return dateString;
+    }
+
+    const monthNames = {
+        Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+        Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+    };
+    const parts = String(dateString).split(' ');
+    if (parts.length === 2) {
+        const month = monthNames[parts[0]];
+        const year = parseInt(parts[1], 10);
+        if (month !== undefined && !isNaN(year)) {
+            return `${year}.${String(month + 1).padStart(2, '0')}`;
+        }
     }
 
     const date = parseDate(dateString);
