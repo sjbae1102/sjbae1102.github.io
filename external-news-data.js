@@ -2,13 +2,18 @@
 // thumbnail이 없으면 자동으로 생성됩니다
 const externalNewsData = [
     {
-        url: 'https://www.whitenews.kr/news/articleView.html?idxno=13645',
-        title: '우주항공청, ‘2026 스페이스 해커톤’ 결선 개최…울산과기원·아주대·UST 대상',
-        thumbnail: 'external-news/space-hackathon-2026.jpg',
-        outlet: 'White News',
-        outletKo: '화이트뉴스',
-        date: '2026.11.26',
+        url: 'https://www.unist.ac.kr/unist/center/community.do?mode=view&articleNo=312454',
+        title: '“산사태 피해, 위성으로 한눈에” UNIST 대학원생, 스페이스 해커톤 대상',
+        thumbnail: 'external-news/space-hackathon-2026-unist.jpg',
+        outlet: 'UNIST News Center',
+        outletKo: 'UNIST 뉴스센터',
+        date: '2026.12.16',
         coverage: [
+            {
+                outlet: 'White News',
+                outletKo: '화이트뉴스',
+                url: 'https://www.whitenews.kr/news/articleView.html?idxno=13645',
+            },
             {
                 outlet: 'THE SCALEUP',
                 outletKo: '더스케일업',
