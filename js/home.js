@@ -17,7 +17,8 @@ function head(n){const b=[...n.content.matchAll(/\*\*(.+?)\*\*/g)].map(x=>x[1].r
  const quoted=(plain(n.content).match(/'([^']+)'/)||[])[1];
  const venue=b.find(x=>x!==quoted&&!/^'/.test(x))||'';
  if(kind==='Award')return {kind,title:(LANG==='ko'&&n.contentKo&&(n.contentKo.match(/\*\*(.+?)\*\*/)||[])[1])||b[0],sub:quoted||''};
- const title=kind==='Conference'?((LANG==='ko'&&n.contentKo&&(n.contentKo.match(/\*\*(.+?)\*\*/)||[])[1])||venue):(quoted||venue||plain(n.content));
+ const titleKo=(n.contentKo&&(n.contentKo.match(/\*\*(.+?)\*\*/)||[])[1]);
+ const title=kind==='Conference'?((LANG==='ko'&&titleKo)||venue):(LANG==='ko'&&titleKo)||(quoted||venue||plain(n.content));
  return {kind,title,sub:kind==='Conference'?T[LANG].att:(venue&&venue!==title?venue:'')}}
 const N=D.news.slice(0,3);
 const P=D.publications,C=D.conferences;

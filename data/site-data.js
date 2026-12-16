@@ -160,6 +160,13 @@ const SITE_DATA = {
   conferences: {
     international: [
       {
+        id: 'conf-agu-2026',
+        date: 'Dec 10, 2026',
+        textEn: 'AGU Annual Meeting 2026',
+        textKo: 'AGU Annual Meeting 2026',
+        presentationType: 'Poster',
+      },
+      {
         id: 'conf-kscc-intl-2026',
         date: 'Dec 04, 2026',
         textEn: 'KSCC International Conference 2026',
@@ -421,6 +428,15 @@ const SITE_DATA = {
   },
 
   news: [
+    {
+      id: 'news-agu-2026-poster',
+      date: 'Dec 10, 2026',
+      content:
+        '**Poster presentation at AGU Annual Meeting 2026** — Thu, 10 Dec 2026 at **San Francisco, CA, USA**. I presented a poster **B41F-1982** (08:30–12:00) on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+      contentKo:
+        '**AGU Annual Meeting 2026 포스터 발표** — 2026년 12월 10일(목) **San Francisco, CA, USA**(미국 샌프란시스코)에서 포스터 **B41F-1982**(08:30–12:00)로 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+      image: 'news/agu2026.jpg',
+    },
     {
       id: 'news-kscc-intl-2026-oral',
       date: 'Dec 04, 2026',
