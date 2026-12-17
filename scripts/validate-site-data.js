@@ -57,10 +57,22 @@ function checkFooterFallbacks(data, errors) {
   });
 }
 
+function stripConferenceDecorators(text) {
+  return String(text || '').replace(/🏆/g, '').trim();
+}
+
 function checkConferenceListFormat(data, errors) {
   const quotePattern = /["'‘’「」]/;
   const dateRangeInParens =
     /\(\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d|\d{4}\.\d{2}\.\d{2}/;
+  const ordinalPattern = /\b\d{1,2}(?:st|nd|rd|th)\b/i;
+  const intlYearFirst = /^(\d{4})\s+.+/;
+  const trailingYear = /\s(20\d{2})$/;
+  const redundantKnownAbbrev = /\((?:AGU|AOGEO|KSCC)\)\s*$/i;
+  const abbrevWithYear = /\([A-Z]{2,10}\d{4}\)/;
+  const domesticKoOrdinal = /제\d+회/;
+  const domesticKoSocietyPrefix = /\(사\)/;
+  const domesticKoSeason = /^\d{4}년 .+(?:춘계|추계)학술대회/;
   const venueOrTalkHints = [
     /\.\s*"/,
     /\)\s*,\s*(?:HICO|Washington|Sejong|경주|미국)/,
@@ -69,31 +81,115 @@ function checkConferenceListFormat(data, errors) {
     / entitled /i,
   ];
 
-  ['international', 'domestic'].forEach((kind) => {
-    (data.conferences[kind] || []).forEach((item) => {
-      ['textEn', 'textKo'].forEach((field) => {
-        const text = item[field];
-        if (!text) {
-          errors.push(`conference ${item.id}: ${field} is required`);
-          return;
-        }
-        if (quotePattern.test(text)) {
+  (data.conferences.international || []).forEach((item) => {
+    const en = stripConferenceDecorators(item.textEn);
+    const ko = stripConferenceDecorators(item.textKo);
+    ['textEn', 'textKo'].forEach((field) => {
+      const text = stripConferenceDecorators(item[field]);
+      if (!text) {
+        errors.push(`conference ${item.id}: ${field} is required`);
+        return;
+      }
+      if (quotePattern.test(text)) {
+        errors.push(
+          `conference ${item.id} ${field}: must not contain quotes (official conference name only; put talk titles in news[])`
+        );
+      }
+      if (dateRangeInParens.test(text)) {
+        errors.push(
+          `conference ${item.id} ${field}: must not include date ranges in the title (use the \`date\` field only)`
+        );
+      }
+      if (ordinalPattern.test(text)) {
+        errors.push(
+          `conference ${item.id} ${field}: must not include ordinal numbers (use YYYY at the start; see docs/UPDATE-CHECKLIST.md)`
+        );
+      }
+      venueOrTalkHints.forEach((pattern) => {
+        if (pattern.test(text)) {
           errors.push(
-            `conference ${item.id} ${field}: must not contain quotes (official conference name only; put talk titles in news[])`
+            `conference ${item.id} ${field}: looks like a venue or talk title (use official conference name only; see docs/UPDATE-CHECKLIST.md)`
           );
         }
-        if (dateRangeInParens.test(text)) {
+      });
+    });
+    if (en !== ko) {
+      errors.push(
+        `conference ${item.id}: international textEn and textKo must be identical English strings`
+      );
+    }
+    const yearMatch = en.match(intlYearFirst);
+    if (!yearMatch) {
+      errors.push(
+        `conference ${item.id} textEn: international names must start with YYYY (e.g. "2026 AGU Annual Meeting")`
+      );
+    } else if (trailingYear.test(en) && !en.startsWith(yearMatch[1])) {
+      errors.push(
+        `conference ${item.id} textEn: put the year first, not at the end (e.g. "2026 AGU Annual Meeting", not "AGU Annual Meeting 2026")`
+      );
+    } else if (trailingYear.test(en) && en.match(trailingYear)?.[1] === yearMatch[1]) {
+      errors.push(
+        `conference ${item.id} textEn: duplicate year at end; use "YYYY Name" format only`
+      );
+    }
+    if (redundantKnownAbbrev.test(en)) {
+      errors.push(
+        `conference ${item.id} textEn: do not add redundant (AGU|AOGEO|KSCC) suffix when the acronym is already in the name`
+      );
+    }
+    if (abbrevWithYear.test(en)) {
+      errors.push(
+        `conference ${item.id} textEn: abbreviation must not embed a year (e.g. "(ACM)", not "(ACM2026)")`
+      );
+    }
+  });
+
+  (data.conferences.domestic || []).forEach((item) => {
+    ['textEn', 'textKo'].forEach((field) => {
+      const text = item[field];
+      if (!text) {
+        errors.push(`conference ${item.id}: ${field} is required`);
+        return;
+      }
+      const plain = stripConferenceDecorators(text);
+      if (quotePattern.test(plain)) {
+        errors.push(
+          `conference ${item.id} ${field}: must not contain quotes (official conference name only; put talk titles in news[])`
+        );
+      }
+      if (dateRangeInParens.test(plain)) {
+        errors.push(
+          `conference ${item.id} ${field}: must not include date ranges in the title (use the \`date\` field only)`
+        );
+      }
+      if (field === 'textEn' && /Autumn Conference/i.test(plain)) {
+        errors.push(
+          `conference ${item.id} textEn: use "Fall Conference" (not Autumn) for domestic English names`
+        );
+      }
+      if (field === 'textKo') {
+        if (domesticKoOrdinal.test(plain)) {
           errors.push(
-            `conference ${item.id} ${field}: must not include date ranges in the title (use the \`date\` field only)`
+            `conference ${item.id} textKo: drop session ordinals (제N회); use "YYYY년 … 춘계/추계학술대회"`
           );
         }
-        venueOrTalkHints.forEach((pattern) => {
-          if (pattern.test(text)) {
-            errors.push(
-              `conference ${item.id} ${field}: looks like a venue or talk title (use official conference name only; see docs/UPDATE-CHECKLIST.md)`
-            );
-          }
-        });
+        if (domesticKoSocietyPrefix.test(plain)) {
+          errors.push(
+            `conference ${item.id} textKo: omit "(사)" prefix unless required in official branding`
+          );
+        }
+        if (plain.includes('학술대회') && !domesticKoSeason.test(plain) && !/한국측량학회 학술대회/.test(plain)) {
+          errors.push(
+            `conference ${item.id} textKo: domestic society conferences should use "YYYY년 <학회명> 춘계/추계학술대회"`
+          );
+        }
+      }
+      venueOrTalkHints.forEach((pattern) => {
+        if (pattern.test(plain)) {
+          errors.push(
+            `conference ${item.id} ${field}: looks like a venue or talk title (use official conference name only; see docs/UPDATE-CHECKLIST.md)`
+          );
+        }
       });
     });
   });

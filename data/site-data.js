@@ -160,24 +160,31 @@ const SITE_DATA = {
   conferences: {
     international: [
       {
+        id: 'conf-aogeo18-2026',
+        date: 'Dec 17, 2026',
+        textEn: '2026 AOGEO Symposium',
+        textKo: '2026 AOGEO Symposium',
+        presentationType: 'Poster',
+      },
+      {
         id: 'conf-agu-2026',
         date: 'Dec 10, 2026',
-        textEn: 'AGU Annual Meeting 2026',
-        textKo: 'AGU Annual Meeting 2026',
+        textEn: '2026 AGU Annual Meeting',
+        textKo: '2026 AGU Annual Meeting',
         presentationType: 'Poster',
       },
       {
         id: 'conf-kscc-intl-2026',
         date: 'Dec 04, 2026',
-        textEn: 'KSCC International Conference 2026',
-        textKo: 'KSCC International Conference 2026',
+        textEn: '2026 KSCC International Conference',
+        textKo: '2026 KSCC International Conference',
         presentationType: 'Oral',
       },
       {
         id: 'conf-acm2026',
         date: 'Oct 13, 2026',
-        textEn: '5th Asian Conference on Meteorology (ACM2026)',
-        textKo: '5th Asian Conference on Meteorology (ACM2026)',
+        textEn: '2026 Asian Conference on Meteorology (ACM)',
+        textKo: '2026 Asian Conference on Meteorology (ACM)',
         presentationType: 'Oral',
       },
       {
@@ -190,8 +197,8 @@ const SITE_DATA = {
       {
         id: 'conf-agu2025',
         date: 'Dec 15, 2025',
-        textEn: '25th American Geophysical Union (AGU) Fall Meeting',
-        textKo: '25th American Geophysical Union (AGU) Fall Meeting',
+        textEn: '2025 AGU Annual Meeting',
+        textKo: '2025 AGU Annual Meeting',
         presentationType: 'Oral',
       },
       {
@@ -218,8 +225,8 @@ const SITE_DATA = {
       {
         id: 'conf-aogs2024',
         date: 'Jun 24, 2024',
-        textEn: '2024 Asia Oceania Geosciences Society (AOGS)',
-        textKo: '2024 Asia Oceania Geosciences Society (AOGS)',
+        textEn: '2024 Asia Oceania Geosciences Society Annual Meeting (AOGS)',
+        textKo: '2024 Asia Oceania Geosciences Society Annual Meeting (AOGS)',
         presentationType: 'Oral',
       },
     ],
@@ -227,19 +234,19 @@ const SITE_DATA = {
       {
         id: 'conf-geoai-fall-2026',
         date: 'Nov 03, 2026',
-        textEn: '2026 GeoAI Data Society Autumn Conference',
-        textKo: '2026년 (사)GeoAI데이터학회 추계학술대회',
+        textEn: '2026 GeoAI Data Society Fall Conference',
+        textKo: '2026년 GeoAI데이터학회 추계학술대회',
       },
       {
         id: 'conf-kosae-fall-2026',
         date: 'Oct 30, 2026',
-        textEn: '69th Korean Society for Atmospheric Environment (KOSAE) Fall Conference',
-        textKo: '제69회 한국대기환경학회 추계학술대회',
+        textEn: '2026 Korean Society for Atmospheric Environment (KOSAE) Fall Conference',
+        textKo: '2026년 한국대기환경학회 추계학술대회',
       },
       {
         id: 'conf-ksrs-fall-2026',
         date: 'Oct 22, 2026',
-        textEn: '2026 Korean Society of Remote Sensing (KSRS) Autumn Conference',
+        textEn: '2026 Korean Society of Remote Sensing (KSRS) Fall Conference',
         textKo: '2026년 대한원격탐사학회 추계학술대회',
       },
       {
@@ -251,31 +258,31 @@ const SITE_DATA = {
       {
         id: 'conf-kcc-autumn-2025',
         date: 'Dec 03, 2025',
-        textEn: '2025 Korean Society of Climate Change Research Autumn Conference',
+        textEn: '2025 Korean Society of Climate Change Research Fall Conference',
         textKo: '2025년 한국기후변화학회 추계학술대회',
       },
       {
         id: 'conf-geoai-2025',
         date: 'Nov 06, 2025',
-        textEn: '2025 GeoAI Data Society Autumn Conference',
-        textKo: '2025년 (사)GeoAI데이터학회 추계학술대회',
+        textEn: '2025 GeoAI Data Society Fall Conference',
+        textKo: '2025년 GeoAI데이터학회 추계학술대회',
       },
       {
         id: 'conf-kagis-fall-2025',
         date: 'Nov 05, 2025',
-        textEn: '2025 Korean Association of Geographic Information Studies (KAGIS) Autumn Conference',
+        textEn: '2025 Korean Association of Geographic Information Studies (KAGIS) Fall Conference',
         textKo: '2025년 한국지리정보학회 추계학술대회',
       },
       {
         id: 'conf-ksrs-fall-2025',
         date: 'Oct 23, 2025',
-        textEn: '2025 Korean Society of Remote Sensing (KSRS) Autumn Conference🏆',
+        textEn: '2025 Korean Society of Remote Sensing (KSRS) Fall Conference🏆',
         textKo: '2025년 대한원격탐사학회 추계학술대회🏆',
       },
       {
         id: 'conf-ksrs-fall-2024',
         date: 'Oct 17, 2024',
-        textEn: '2024 Korean Society of Remote Sensing (KSRS) Autumn Conference',
+        textEn: '2024 Korean Society of Remote Sensing (KSRS) Fall Conference',
         textKo: '2024년 대한원격탐사학회 추계학술대회',
       },
       {
@@ -293,7 +300,7 @@ const SITE_DATA = {
       {
         id: 'conf-ksrs-fall-2023',
         date: 'Nov 15, 2023',
-        textEn: '2023 Korean Society of Remote Sensing (KSRS) Autumn Conference',
+        textEn: '2023 Korean Society of Remote Sensing (KSRS) Fall Conference',
         textKo: '2023년 대한원격탐사학회 추계학술대회',
       },
       {
@@ -363,7 +370,7 @@ const SITE_DATA = {
         year: '2025',
         titleEn: 'Best Presentation Award',
         titleKo: '우수발표논문상',
-        eventEn: '2025 Korean Society of Remote Sensing (KSRS) Autumn Conference',
+        eventEn: '2025 Korean Society of Remote Sensing (KSRS) Fall Conference',
         eventKo: '2025년 대한원격탐사학회 추계학술대회',
         orgEn: 'Korean Society of Remote Sensing (KSRS)',
         orgKo: '대한원격탐사학회(KSRS)',
@@ -429,57 +436,65 @@ const SITE_DATA = {
 
   news: [
     {
+      id: 'news-aogeo18-2026-poster',
+      date: 'Dec 17, 2026',
+      content:
+        '**Poster presentation at 2026 AOGEO Symposium** — Thu, 17 Dec 2026 at **Tsukuba, Japan** (Tsukuba International Congress Center). I presented a poster during the **Poster Session** on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+      contentKo:
+        '**2026 AOGEO Symposium 포스터 발표** — 2026년 12월 17일(목) **Tsukuba, Japan**(일본 이바라키 쓰쿠바, Tsukuba International Congress Center)에서 **Poster Session**에 포스터로 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+    },
+    {
       id: 'news-agu-2026-poster',
       date: 'Dec 10, 2026',
       content:
-        '**Poster presentation at AGU Annual Meeting 2026** — Thu, 10 Dec 2026 at **San Francisco, CA, USA**. I presented a poster **B41F-1982** (08:30–12:00) on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+        '**Poster presentation at 2026 AGU Annual Meeting** — Thu, 10 Dec 2026 at **San Francisco, CA, USA**. I presented a poster **B41F-1982** (08:30–12:00) on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
       contentKo:
-        '**AGU Annual Meeting 2026 포스터 발표** — 2026년 12월 10일(목) **San Francisco, CA, USA**(미국 샌프란시스코)에서 포스터 **B41F-1982**(08:30–12:00)로 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+        '**2026 AGU Annual Meeting 포스터 발표** — 2026년 12월 10일(목) **San Francisco, CA, USA**(미국 샌프란시스코)에서 포스터 **B41F-1982**(08:30–12:00)로 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
       image: 'news/agu2026.jpg',
     },
     {
       id: 'news-kscc-intl-2026-oral',
       date: 'Dec 04, 2026',
       content:
-        '**Oral presentation at KSCC International Conference 2026** — Dec 2–4, 2026 at **ICC Jeju** (제주국제컨벤션센터), Seogwipo, Jeju, Korea. I presented orally in session **Greenhouse Gas Inventory 2** on Dec 4, 2026 on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, **Jungho Im**).',
+        '**Oral presentation at 2026 KSCC International Conference** — Dec 2–4, 2026 at **ICC Jeju** (제주국제컨벤션센터), Seogwipo, Jeju, Korea. I presented orally in session **Greenhouse Gas Inventory 2** on Dec 4, 2026 on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, **Jungho Im**).',
       contentKo:
-        '**KSCC International Conference 2026 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
+        '**2026 KSCC International Conference 구두 발표** — 2026년 12월 2–4일 **ICC Jeju**(제주국제컨벤션센터, 제주 서귀포)에서 **Greenhouse Gas Inventory 2** 세션(12월 4일)에 구두 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, **임정호**).',
       image: 'news/kscc2026.jpg',
     },
     {
       id: 'news-space-hackathon-2026',
       date: 'Nov 26, 2026',
       content:
-        "I was honored to receive the **Grand Prize (KASA Administrator's Award) at the 2026 Space Hackathon** in **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
+        "**KASA Administrator's Award (Grand Prize) — 2026 Space Hackathon** — In **[Track 1] Satellite Big Data Application Ideas** as a member of team **Usagi (우사기)**. The award includes a **₩5,000,000** prize. Hosted by the **Korea AeroSpace Administration (KASA)**; organized by the **Korea Aerospace Research Institute (KARI)**, **Gyeongsang National University**, and **Jinju City**.",
       contentKo:
-        '**2026 스페이스 해커톤 대상(우주항공청장상) 수상** — **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 상금 **500만원**을 수상했습니다. **우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(**경상국립대학교**, **진주시**).',
+        '**우주항공청장상(대상) 수상 — 2026 스페이스 해커톤** — **[부문 1] 위성정보 빅데이터 활용 아이디어**에서 팀 **우사기(Usagi)** 로 상금 **500만원**을 수상했습니다. **우주항공청(KASA)** 주최, **한국항공우주연구원(KARI)** 주관(**경상국립대학교**, **진주시**).',
       image: 'news/space-hackathon-2026.jpg',
     },
     {
       id: 'news-geoai-fall-2026-oral',
       date: 'Nov 05, 2026',
       content:
-        "I delivered an oral presentation at the **2026 GeoAI Data Society Autumn Conference** (Nov 3–6, 2026) at Parnas Hotel Jeju in Seogwipo, Korea entitled '**Landslide Detection Based on a Geospatial Foundation Model**' (authors: **Sejeong Bae**, **Seohyun Yoon**, **Jungho Im** (corresponding)).",
+        "**Oral presentation at 2026 GeoAI Data Society Fall Conference** — Nov 3–6, 2026 at **Parnas Hotel Jeju**, Seogwipo, Korea. I presented on **Landslide Detection Based on a Geospatial Foundation Model** (authors: **Sejeong Bae**, **Seohyun Yoon**, **Jungho Im** (corresponding)).",
       contentKo:
-        "제주 서귀포 **판라스호텔 제주**에서 열린 **2026년 (사)GeoAI데이터학회 추계학술대회**(2026년 11월 3일–6일)에서 '**공간정보 파운데이션 모델 기반 산사태 탐지**' 제목으로 구두 발표를 진행했습니다. (저자: **배세정**, **윤서현**, **임정호**(교신저자))",
+        "**2026년 GeoAI데이터학회 추계학술대회 구두 발표** — 2026년 11월 3일–6일 제주 서귀포 **판라스호텔 제주**에서 **공간정보 파운데이션 모델 기반 산사태 탐지** 제목으로 구두 발표를 진행했습니다. (저자: **배세정**, **윤서현**, **임정호**(교신저자))",
       image: 'news/geoai2026.jpg',
     },
     {
       id: 'news-kosae-fall-2026-oral',
       date: 'Oct 30, 2026',
       content:
-        "I delivered an oral presentation at the **69th Korean Society for Atmospheric Environment (KOSAE) Fall Conference** at EXCO in Daegu, Korea entitled '**Spatiotemporally continuous all-sky hourly gross primary productivity modeling by fusing multi-satellite data and artificial intelligence**'.",
+        "**Oral presentation at 2026 Korean Society for Atmospheric Environment (KOSAE) Fall Conference** — Oct 30, 2026 at **EXCO**, Daegu, Korea. I presented on **Spatiotemporally continuous all-sky hourly gross primary productivity modeling by fusing multi-satellite data and artificial intelligence**.",
       contentKo:
-        "대구 EXCO에서 열린 **제69회 한국대기환경학회(KOSAE) 추계학술대회**에서 '**다중 위성 자료와 인공지능을 융합한 시공간 연속적 전천(All-sky) 시간별 총일차생산량 모델링**' 제목으로 구두 발표를 진행했습니다.",
+        "**2026년 한국대기환경학회 추계학술대회 구두 발표** — 2026년 10월 30일 대구 EXCO에서 **다중 위성 자료와 인공지능을 융합한 시공간 연속적 전천(All-sky) 시간별 총일차생산량 모델링** 제목으로 구두 발표를 진행했습니다.",
       image: 'news/kosae2026_oral.jpg',
     },
     {
       id: 'news-nier-award-2026',
       date: 'Oct 29, 2026',
       content:
-        "I was honored to receive the **President's Award of the National Institute of Environmental Research (NIER) (국립환경과학원장상)** at the **2026 Atmospheric Environment Research Contest** (2026 대기환경 연구 공모전) together with **Yejin Kim** and **Hyunyoung Choi** (UNIST).",
+        "**NIER President's Award — 2026 Atmospheric Environment Research Contest** — Together with **Yejin Kim** and **Hyunyoung Choi** (UNIST).",
       contentKo:
-        '**2026 대기환경 연구 공모전**에서 **김예진**, **최현영** 연구원과 함께 **국립환경과학원장상**을 수상했습니다.',
+        '**국립환경과학원장상 수상 — 2026 대기환경 연구 공모전** — **김예진**, **최현영** 연구원과 함께 수상했습니다.',
       link: 'https://kosae.or.kr:50010/finedust2026/01.html',
       linkText: '2026 Atmospheric Environment Research Contest',
       image: 'news/nier2026_award.jpg',
@@ -488,18 +503,18 @@ const SITE_DATA = {
       id: 'news-ksrs-fall-2026',
       date: 'Oct 22, 2026',
       content:
-        "I delivered an oral presentation at the **2026 Korean Society of Remote Sensing (KSRS) Autumn Conference** in Busan, Korea entitled '**Evaluating Integration Strategies of Multimodal Geospatial Foundation Model for Landslide Semantic Segmentation**'.",
+        "**Oral presentation at 2026 Korean Society of Remote Sensing (KSRS) Fall Conference** — Oct 22, 2026 in Busan, Korea. I presented on **Evaluating Integration Strategies of Multimodal Geospatial Foundation Model for Landslide Semantic Segmentation**.",
       contentKo:
-        "부산에서 열린 **2026년 대한원격탐사학회(KSRS) 추계학술대회**에서 '**Evaluating Integration Strategies of Multimodal Geospatial Foundation Model for Landslide Semantic Segmentation**' 제목으로 구두 발표를 진행했습니다.",
+        "**2026년 대한원격탐사학회 추계학술대회 구두 발표** — 2026년 10월 22일 부산에서 **Evaluating Integration Strategies of Multimodal Geospatial Foundation Model for Landslide Semantic Segmentation** 제목으로 구두 발표를 진행했습니다.",
       image: 'news/ksrs2026_oral.jpg',
     },
     {
       id: 'news-acm2026-oral',
       date: 'Oct 13, 2026',
       content:
-        "I delivered an oral presentation at the **5th Asian Conference on Meteorology (ACM2026)** in Gyeongju, Korea entitled '**Hourly all-sky GPP across East Asia from Himawari-8 and multi-source observations: identifying the dominant climatic controls on afternoon decline and sub-daily variation**'.",
+        "**Oral presentation at 2026 Asian Conference on Meteorology (ACM)** — Oct 13, 2026 in Gyeongju, Korea. I presented on **Hourly all-sky GPP across East Asia from Himawari-8 and multi-source observations: identifying the dominant climatic controls on afternoon decline and sub-daily variation**.",
       contentKo:
-        "경주에서 열린 **5th Asian Conference on Meteorology (ACM2026)**에서 '**Hourly all-sky GPP across East Asia from Himawari-8 and multi-source observations: identifying the dominant climatic controls on afternoon decline and sub-daily variation**' 제목으로 구두 발표를 진행했습니다.",
+        "**2026 Asian Conference on Meteorology (ACM) 구두 발표** — 2026년 10월 13일 경주에서 **Hourly all-sky GPP across East Asia from Himawari-8 and multi-source observations: identifying the dominant climatic controls on afternoon decline and sub-daily variation** 제목으로 구두 발표를 진행했습니다.",
       image: 'news/acm2026.jpg',
     },
     {
@@ -541,26 +556,26 @@ const SITE_DATA = {
       id: 'news-igarss2026-poster',
       date: 'Aug 11, 2026',
       content:
-        "I presented a poster at the **2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)** in Washington, D.C., USA entitled '**All-sky hourly estimation over East Asia using Himawari-8 AHI and multi-source data: investigating the main climatic drivers of afternoon depression and intraday variability in gross primary productivity**'.",
+        "**Poster presentation at 2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)** — Aug 11, 2026 in Washington, D.C., USA. I presented on **All-sky hourly estimation over East Asia using Himawari-8 AHI and multi-source data: investigating the main climatic drivers of afternoon depression and intraday variability in gross primary productivity**.",
       contentKo:
-        "미국 워싱턴 D.C.에서 열린 **2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)**에서 '**All-sky hourly estimation over East Asia using Himawari-8 AHI and multi-source data: investigating the main climatic drivers of afternoon depression and intraday variability in gross primary productivity**' 제목으로 포스터를 발표했습니다.",
+        "**2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 포스터 발표** — 2026년 8월 11일 미국 워싱턴 D.C.에서 **All-sky hourly estimation over East Asia using Himawari-8 AHI and multi-source data: investigating the main climatic drivers of afternoon depression and intraday variability in gross primary productivity** 제목으로 포스터를 발표했습니다.",
       image: 'news/igarss2026_poster_photo.jpg',
     },
     {
       id: 'news-kcc-spring-2026',
       date: 'Jun 25, 2026',
       content:
-        'I attended the **2026 Korean Society of Climate Change Research Spring Conference** at Sejong University (세종대학교).',
-      contentKo: '**2026년 한국기후변화학회 춘계학술대회**(세종대학교)에 참석했습니다.',
+        '**Attendance at 2026 Korean Society of Climate Change Research Spring Conference** — Jun 25, 2026 at **Sejong University** (세종대학교).',
+      contentKo: '**2026년 한국기후변화학회 춘계학술대회 참석** — 2026년 6월 25일 **세종대학교**에서 참석했습니다.',
       image: 'news/climatechange2026.jpg',
     },
     {
       id: 'news-molit-award-2026',
       date: 'Jun 24, 2026',
       content:
-        "I was honored to receive the **Encouragement Award (장려상)** for '**Top 20 Excellent Papers in National Land, Infrastructure and Transport R&D**' (국토교통R&D 우수논문 20선) at the **2026 Land, Infrastructure and Transport Technology Fair** (2026 국토교통기술대전) for the paper '**AI와 Himawari-8 정지궤도위성을 활용한 시간별 총일차생산량(GPP) 추정: 에어로졸의 영향 분석**'.",
+        "**Encouragement Award — 2026 Land, Infrastructure and Transport Technology Fair** — For **Top 20 Excellent Papers in National Land, Infrastructure and Transport R&D** with the paper **AI와 Himawari-8 정지궤도위성을 활용한 시간별 총일차생산량(GPP) 추정: 에어로졸의 영향 분석**.",
       contentKo:
-        "**2026 국토교통기술대전**에서 논문 '**AI와 Himawari-8 정지궤도위성을 활용한 시간별 총일차생산량(GPP) 추정: 에어로졸의 영향 분석**'이 **국토교통R&D 우수논문 20선**에 선정되어 **장려상**을 수상했습니다.",
+        "**장려상 수상 — 2026 국토교통기술대전** — 논문 **AI와 Himawari-8 정지궤도위성을 활용한 시간별 총일차생산량(GPP) 추정: 에어로졸의 영향 분석**이 **국토교통R&D 우수논문 20선**에 선정되어 수상했습니다.",
       image: 'news/molit2026_award.jpg',
     },
     {
@@ -578,37 +593,37 @@ const SITE_DATA = {
     {
       id: 'news-agu2025',
       date: 'Dec 15, 2025',
-      content: 'I attended the **25th American Geophysical Union (AGU) Fall Meeting** international conference.',
-      contentKo: '**25th American Geophysical Union (AGU) Fall Meeting** 국제학회에 참석했습니다.',
+      content: '**Attendance at 2025 AGU Annual Meeting** — Dec 15, 2025.',
+      contentKo: '**2025 AGU Annual Meeting 참석** — 2025년 12월 15일.',
       image: 'news/agu2025.jpg',
     },
     {
       id: 'news-climate-2025',
       date: 'Dec 03, 2025',
-      content: 'I attended the **2025 Korean Society of Climate Change Research Autumn Conference**.',
-      contentKo: '**2025년 한국기후변화학회 추계학술대회**에 참석했습니다.',
+      content: '**Attendance at 2025 Korean Society of Climate Change Research Fall Conference** — Dec 3, 2025.',
+      contentKo: '**2025년 한국기후변화학회 추계학술대회 참석** — 2025년 12월 3일.',
       image: 'news/climatechange2025.jpg',
     },
     {
       id: 'news-geoai-2025',
       date: 'Nov 06, 2025',
-      content: 'I attended the **2025 GeoAI Data Society Autumn Conference**.',
-      contentKo: '**2025년 (사)GeoAI데이터학회 추계학술대회**에 참석했습니다.',
+      content: '**Attendance at 2025 GeoAI Data Society Fall Conference** — Nov 6, 2025.',
+      contentKo: '**2025년 GeoAI데이터학회 추계학술대회 참석** — 2025년 11월 6일.',
       image: 'news/geoai2025.jpg',
     },
     {
       id: 'news-kagis-fall-2025',
       date: 'Nov 05, 2025',
-      content: 'I attended the **2025 Korean Association of Geographic Information Studies (KAGIS) Autumn Conference**.',
-      contentKo: '**2025년 한국지리정보학회 추계학술대회**에 참석했습니다.',
+      content: '**Attendance at 2025 Korean Association of Geographic Information Studies (KAGIS) Fall Conference** — Nov 5, 2025.',
+      contentKo: '**2025년 한국지리정보학회 추계학술대회 참석** — 2025년 11월 5일.',
       image: 'news/kagis_fall2025.jpg',
     },
     {
       id: 'news-ksrs-award-2025',
       date: 'Oct 23, 2025',
       content:
-        'I was honored to receive the Best Presentation Award🏆 at the **2025 Korean Society of Remote Sensing (KSRS) Autumn Conference**.',
-      contentKo: '**2025년 대한원격탐사학회(KSRS) 추계학술대회**에서 Best Presentation Award🏆를 수상했습니다.',
+        '**Best Presentation Award🏆 — 2025 Korean Society of Remote Sensing (KSRS) Fall Conference**',
+      contentKo: '**우수발표논문상 수상 — 2025년 대한원격탐사학회 추계학술대회**',
       link: '#',
       linkText: 'Best Presentation Award',
       image: 'news/KakaoTalk_20251031_233354574.jpg',
@@ -617,9 +632,9 @@ const SITE_DATA = {
       id: 'news-igarss2025',
       date: 'Aug 07, 2025',
       content:
-        "I delivered a presentation at the **2025 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)** international conference entitled 'AI-DRIVEN HOURLY GPP MAPPING IN EAST ASIA INCORPORATING HIMAWARI-8 AHI AND AEROSOL-INDUCED RADIATION VARIABILITY'.",
+        '**Oral presentation at 2025 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)** — Aug 7, 2025. I presented on **AI-DRIVEN HOURLY GPP MAPPING IN EAST ASIA INCORPORATING HIMAWARI-8 AHI AND AEROSOL-INDUCED RADIATION VARIABILITY**.',
       contentKo:
-        "**2025 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)** 국제학회에서 'AI-DRIVEN HOURLY GPP MAPPING IN EAST ASIA INCORPORATING HIMAWARI-8 AHI AND AEROSOL-INDUCED RADIATION VARIABILITY' 제목으로 발표했습니다.",
+        '**2025 IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 구두 발표** — 2025년 8월 7일 **AI-DRIVEN HOURLY GPP MAPPING IN EAST ASIA INCORPORATING HIMAWARI-8 AHI AND AEROSOL-INDUCED RADIATION VARIABILITY** 제목으로 발표했습니다.',
       link: 'https://2025.ieeeigarss.org/',
       linkText: '2025 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)',
     },
@@ -627,9 +642,9 @@ const SITE_DATA = {
       id: 'news-cmas2025',
       date: 'Jul 02, 2025',
       content:
-        "I delivered a presentation at the **2025 CMAS-Asia-Pacific and Regional IUAPPA Conference** entitled 'Unveiling the impact of aerosol-induced radiation dynamics on vegetation productivity: AI-driven hourly GPP mapping in East Asia using Himawari-8'.",
+        '**Oral presentation at 2025 CMAS-Asia-Pacific and Regional IUAPPA Conference** — Jul 2, 2025. I presented on **Unveiling the impact of aerosol-induced radiation dynamics on vegetation productivity: AI-driven hourly GPP mapping in East Asia using Himawari-8**.',
       contentKo:
-        "**2025 CMAS-Asia-Pacific and Regional IUAPPA Conference**에서 'Unveiling the impact of aerosol-induced radiation dynamics on vegetation productivity: AI-driven hourly GPP mapping in East Asia using Himawari-8' 제목으로 발표했습니다.",
+        '**2025 CMAS-Asia-Pacific and Regional IUAPPA Conference 구두 발표** — 2025년 7월 2일 **Unveiling the impact of aerosol-induced radiation dynamics on vegetation productivity: AI-driven hourly GPP mapping in East Asia using Himawari-8** 제목으로 발표했습니다.',
     },
     {
       id: 'news-rse2025-published',
@@ -647,9 +662,9 @@ const SITE_DATA = {
       id: 'news-kagis-award-2025',
       date: 'May 30, 2025',
       content:
-        'I delivered a presentation at the **2025 Korean Association of Geographic Information Studies (KAGIS) Spring Conference** and received the **Outstanding Paper Presentation Award🏆**.',
+        '**Outstanding Paper Presentation Award🏆 — 2025 Korean Association of Geographic Information Studies (KAGIS) Spring Conference** — I delivered an oral presentation.',
       contentKo:
-        '**2025년 한국지리정보학회(KAGIS) 춘계학술대회**에서 발표하고 **Outstanding Paper Presentation Award🏆**를 수상했습니다.',
+        '**우수논문상 수상 — 2025년 한국지리정보학회 춘계학술대회** — 구두 발표를 진행했습니다.',
       link: '#',
       linkText: 'Outstanding Paper Presentation Award',
       image: 'news/kagis2025.jpg',
@@ -657,8 +672,8 @@ const SITE_DATA = {
     {
       id: 'news-isrs2025',
       date: 'May 15, 2025',
-      content: 'I delivered a presentation at the **2025 International Symposium on Remote Sensing (ISRS)** international conference.',
-      contentKo: '**2025 International Symposium on Remote Sensing (ISRS)** 국제학회에서 발표했습니다.',
+      content: '**Oral presentation at 2025 International Symposium on Remote Sensing (ISRS)** — May 15, 2025.',
+      contentKo: '**2025 International Symposium on Remote Sensing (ISRS) 구두 발표** — 2025년 5월 15일.',
     },
     {
       id: 'news-samba-published',
@@ -674,22 +689,22 @@ const SITE_DATA = {
     {
       id: 'news-ksrs-fall-2024',
       date: 'Oct 17, 2024',
-      content: 'I delivered a presentation at the **2024 Korean Society of Remote Sensing (KSRS) Autumn Conference**.',
-      contentKo: '**2024년 대한원격탐사학회(KSRS) 추계학술대회**에서 발표했습니다.',
+      content: '**Oral presentation at 2024 Korean Society of Remote Sensing (KSRS) Fall Conference** — Oct 17, 2024.',
+      contentKo: '**2024년 대한원격탐사학회 추계학술대회 구두 발표** — 2024년 10월 17일.',
     },
     {
       id: 'news-aogs2024',
       date: 'Jun 24, 2024',
-      content: 'I delivered a presentation at the **2024 Asia Oceania Geosciences Society (AOGS)** international conference.',
-      contentKo: '**2024 Asia Oceania Geosciences Society (AOGS)** 국제학회에서 발표했습니다.',
+      content: '**Oral presentation at 2024 Asia Oceania Geosciences Society Annual Meeting (AOGS)** — Jun 24, 2024.',
+      contentKo: '**2024 Asia Oceania Geosciences Society Annual Meeting (AOGS) 구두 발표** — 2024년 6월 24일.',
     },
     {
       id: 'news-kagis-award-2024',
       date: 'Apr 26, 2024',
       content:
-        'I delivered a presentation at the **2024 Korean Association of Geographic Information Studies (KAGIS) Spring Conference** and received the **Outstanding Paper Presentation Award🏆**.',
+        '**Outstanding Paper Presentation Award🏆 — 2024 Korean Association of Geographic Information Studies (KAGIS) Spring Conference** — I delivered an oral presentation.',
       contentKo:
-        '**2024년 한국지리정보학회(KAGIS) 춘계학술대회**에서 발표하고 **Outstanding Paper Presentation Award🏆**를 수상했습니다.',
+        '**우수논문상 수상 — 2024년 한국지리정보학회 춘계학술대회** — 구두 발표를 진행했습니다.',
       link: '#',
       linkText: 'Outstanding Paper Presentation Award',
       image: 'news/kagis2024.jpg',
@@ -709,8 +724,8 @@ const SITE_DATA = {
     {
       id: 'news-ksrs-fall-2023',
       date: 'Nov 15, 2023',
-      content: 'I delivered a presentation at the **2023 Korean Society of Remote Sensing (KSRS) Autumn Conference**.',
-      contentKo: '**2023년 대한원격탐사학회(KSRS) 추계학술대회**에서 발표했습니다.',
+      content: '**Oral presentation at 2023 Korean Society of Remote Sensing (KSRS) Fall Conference** — Nov 15, 2023.',
+      contentKo: '**2023년 대한원격탐사학회 추계학술대회 구두 발표** — 2023년 11월 15일.',
     },
     {
       id: 'news-dl-review-published',

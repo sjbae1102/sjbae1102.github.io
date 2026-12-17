@@ -65,18 +65,38 @@
 
 Conference·홈 Conference 탭은 **한 줄 = `date` 전체 + 공식 학회명**만 표시합니다. Biography 학회 섹션은 **연도 + 학회명**만 표시합니다(Eng/Kor 모두 연도는 `2026` 형식, 월·일 없음).
 
-| 허용 | 금지 |
+#### 국제 (`conferences.international`)
+
+- **`textEn`과 `textKo`는 동일한 영어 문자열** (국제 학회는 KO 모드에서도 영문 명칭).
+- 형식: **`YYYY <공식 전체명> (<약어>)`** — **연도를 맨 앞**, 서수(18th, 5th, 25th 등) **금지**.
+- 약어 괄호는 IGARSS·ACM·AOGS·ISRS처럼 **널리 쓰이는 경우만**. 괄호 안에 **연도 넣지 않음** (`ACM2026` ✗).
+- 이름에 이미 **AGU / AOGEO / KSCC**가 들어가면 **`(AGU)` 등 중복 접미사 금지**.
+
+| 허용 예 | 금지 |
 | --- | --- |
-| `2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)` | 장소·국가·개최 기간 `(Aug 9–14, 2026)` |
-| `5th Asian Conference on Meteorology (ACM2026)` | 따옴표 발표 제목 `"Hourly all-sky GPP..."` |
-| `2026 Korean Society of Climate Change Spring Conference` | `, Sejong University`, 괄호 안 개최 기간·venue |
-| 국제: `presentationType` → Oral/Poster 배지 | News에 쓰는 장황한 문장을 목록에 복사 |
+| `2026 AOGEO Symposium` | `18th AOGEO Symposium`, `AOGEO Symposium 2026` |
+| `2026 AGU Annual Meeting` | `AGU Annual Meeting 2026`, `25th … Fall Meeting` |
+| `2026 Asian Conference on Meteorology (ACM)` | `5th Asian … (ACM2026)` |
+| `2024 Asia Oceania Geosciences Society Annual Meeting (AOGS)` | 장소·발표 제목·개최 기간 괄호 |
 
-**예시 (국문):** `2026 한국기후변화학회 춘계학술대회` — 국내는 영문·국문 각각 기존 항목 톤에 맞춤.
+#### 국내 (`conferences.domestic`)
 
-발표 제목·장소·사진·수상은 **`news[]`** 에만 작성합니다.
+- **국문 `textKo`:** `YYYY년 <학회명> <춘계/추계>학술대회` — `제69회` 등 **회차 서수 금지**, `(사)` 접두 **지양**.
+- **영문 `textEn`:** `YYYY <Society …> <Spring/Fall> Conference` — **Autumn → Fall** 통일. 수상 표시 `🏆`는 기존처럼 유지 가능.
+- 예외: `2021년 한국측량학회 학술대회`처럼 춘·추계가 없는 항목은 그대로.
 
-`npm run validate`가 학회 `textEn`/`textKo`에 따옴표·괄호 안 개최 기간·장소/발표 제목 흔적(예: `HICO`, `Sejong University`, `). "` )이 있으면 실패합니다. (학회 정식 명칭 안의 쉼표, 예: Surveying, Geodesy, … 는 허용)
+#### News (`news[]`) — 학회·수상 소식
+
+- **학회 발표** 첫 **볼드** 제목:
+  - EN: `Poster presentation at <학회목록과 동일한 이름>` / `Oral presentation at …` (참석만: `Attendance at …`)
+  - KO: `<학회목록과 동일한 이름> 포스터 발표` / `… 구두 발표` (참석: `… 참석`)
+- **수상** 첫 **볼드** 제목:
+  - KO: `<상 이름> 수상 — <행사명>` (예: `국립환경과학원장상 수상 — 2026 대기환경 연구 공모전`)
+  - EN: `<Award> — <event>` (예: `NIER President's Award — 2026 Atmospheric Environment Research Contest`)
+
+발표 제목·장소·사진·세션 상세는 **볼드 제목 뒤 본문**에만 작성합니다.
+
+`npm run validate`가 위 규칙(국제 연도 선행·서수 금지·국제 EN=KO, 국내 Autumn/`제N회`/`(사)` 등)과 학회명에 따옴표·장소·발표 제목 흔적이 있으면 실패합니다.
 
 ---
 
