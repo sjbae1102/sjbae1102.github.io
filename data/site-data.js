@@ -160,6 +160,13 @@ const SITE_DATA = {
   conferences: {
     international: [
       {
+        id: 'conf-aogeo18-2026',
+        date: 'Dec 17, 2026',
+        textEn: '18th AOGEO Symposium',
+        textKo: '18th AOGEO Symposium',
+        presentationType: 'Poster',
+      },
+      {
         id: 'conf-agu-2026',
         date: 'Dec 10, 2026',
         textEn: 'AGU Annual Meeting 2026',
@@ -190,8 +197,8 @@ const SITE_DATA = {
       {
         id: 'conf-agu2025',
         date: 'Dec 15, 2025',
-        textEn: '25th American Geophysical Union (AGU) Fall Meeting',
-        textKo: '25th American Geophysical Union (AGU) Fall Meeting',
+        textEn: 'AGU Annual Meeting 2025',
+        textKo: 'AGU Annual Meeting 2025',
         presentationType: 'Oral',
       },
       {
@@ -429,6 +436,14 @@ const SITE_DATA = {
 
   news: [
     {
+      id: 'news-aogeo18-2026-poster',
+      date: 'Dec 17, 2026',
+      content:
+        '**Poster presentation at the 18th AOGEO Symposium** — Thu, 17 Dec 2026 at **Tsukuba, Japan** (Tsukuba International Congress Center). I presented a poster during the **Poster Session** on **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (authors: **Sejeong Bae**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+      contentKo:
+        '**18th AOGEO Symposium 포스터 발표** — 2026년 12월 17일(목) **Tsukuba, Japan**(일본 이바라키 쓰쿠바, Tsukuba International Congress Center)에서 **Poster Session**에 포스터로 발표했습니다. 발표 제목: **Global, Hourly, 0.05°, Long-term (2001-2024) GPP dataset with AI-based dynamic parameterization of light response curve** (저자: **배세정**, Gyeongbin Lee, Inchae Chung, Yejin Kim, Youngseok Kim, Jungho Im, Soomin Hwang, Bokyung Son, Taejun Sung).',
+    },
+    {
       id: 'news-agu-2026-poster',
       date: 'Dec 10, 2026',
       content:
@@ -578,8 +593,8 @@ const SITE_DATA = {
     {
       id: 'news-agu2025',
       date: 'Dec 15, 2025',
-      content: 'I attended the **25th American Geophysical Union (AGU) Fall Meeting** international conference.',
-      contentKo: '**25th American Geophysical Union (AGU) Fall Meeting** 국제학회에 참석했습니다.',
+      content: 'I attended the **AGU Annual Meeting 2025** international conference.',
+      contentKo: '**AGU Annual Meeting 2025** 국제학회에 참석했습니다.',
       image: 'news/agu2025.jpg',
     },
     {
