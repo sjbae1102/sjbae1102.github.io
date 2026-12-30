@@ -57,7 +57,10 @@
     const relatedWrap = related
       ? `<div class="pc-related-wrap">${related}</div>`
       : '';
-    return `<div class="pc"><a class="pc-main" href="${e.url}" target="_blank" rel="noopener noreferrer"><div class="im"><img src="${R}${e.thumbnail}" alt=""></div><div class="pc-body"><span class="date pc-src">${pressSrc(e, lang, fallbackSrc)}</span><h3>${title}</h3></div></a>${relatedWrap}${cov}</div>`;
+    const imgPos = e.thumbnailObjectPosition
+      ? ` style="object-position:${e.thumbnailObjectPosition}"`
+      : '';
+    return `<div class="pc"><a class="pc-main" href="${e.url}" target="_blank" rel="noopener noreferrer"><div class="im"><img src="${R}${e.thumbnail}" alt=""${imgPos}></div><div class="pc-body"><span class="date pc-src">${pressSrc(e, lang, fallbackSrc)}</span><h3>${title}</h3></div></a>${relatedWrap}${cov}</div>`;
   }
 
   function groupPressByYear(items) {
