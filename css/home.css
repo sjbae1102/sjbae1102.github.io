@@ -61,11 +61,14 @@ h2{font-size:32px;letter-spacing:-.025em;font-weight:700;margin:0;line-height:1.
 .pc:last-child{border-bottom:none;padding-bottom:0}
 .pc-main{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;color:inherit;text-decoration:none;min-height:64px}
 .pc .im{width:96px;height:64px;flex:none;border-radius:8px;overflow:hidden;background:var(--ph);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
-.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pc img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 .pc-main:hover .im{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(17,24,39,.22)}
 .press-list .pc .pc-src{display:block;margin:0 0 4px;font-size:10px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;line-height:1.35;max-height:1.35em}
 .press-list .pc-body{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .pc .date{display:block;margin:0 0 4px}.pc h3{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.45;margin:0;min-height:calc(1.45em * 2);max-height:calc(1.45em * 2)}.pc-main:hover h3{color:var(--g)}
+.pc-related-wrap{margin:6px 0 0;padding:0 0 0 112px}
+.pc-related{display:inline-block;font-size:11px;font-weight:500;color:var(--c);text-decoration:none;line-height:1.35}
+.pc-related:hover{color:var(--g);text-decoration:underline}
 .pc-cov{margin:8px 0 0;padding:0 0 0 112px}
 .pc-cov-toggle{list-style:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:500;color:var(--t3);cursor:pointer;user-select:none}
 .pc-cov-toggle::-webkit-details-marker{display:none}
@@ -148,6 +151,7 @@ section{padding-top:64px}.sh{margin-bottom:24px;flex-wrap:wrap;row-gap:8px}h2{fo
 .home-v3 .pc-main{grid-template-columns:70px 1fr;gap:11px}
 .home-v3 .pc .im{width:70px;height:47px}
 .home-v3 .pc h3{font-size:11.5px;line-height:1.4}
+.home-v3 .pc-related-wrap{padding-left:81px;margin-top:4px}
 .home-v3 .pc-cov{padding-left:81px}
 .home-v3 .press-list .pc .pc-src{font-size:9px;letter-spacing:.05em}
 .home-v3 .pc-cov-toggle{font-size:10px}

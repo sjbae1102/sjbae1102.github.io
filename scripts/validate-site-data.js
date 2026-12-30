@@ -40,6 +40,7 @@ function checkFooterFallbacks(data, errors) {
     'publications/index.html',
     'conference/index.html',
     'others/index.html',
+    'press/index.html',
   ];
   htmlFiles.forEach((rel) => {
     const full = path.join(ROOT, rel);
