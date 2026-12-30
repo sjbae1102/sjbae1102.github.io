@@ -94,6 +94,27 @@
       .join('')}</div>`;
   }
 
+  function pressHomeCard(e, lang, fallbackSrc, assetRoot) {
+    const R = assetRoot == null ? '' : assetRoot;
+    const title = pressTitle(e, lang);
+    const covN = (e.coverage && e.coverage.length) || 0;
+    const cov = covN
+      ? `<details class="home-press-cov"><summary>${pressCovToggle(covN, lang)}</summary>${pressCoveragePanel(e, lang)}</details>`
+      : '';
+    const related = pressRelated(e, lang);
+    return `<article class="home-press-card">
+<a class="home-press-thumb" href="${e.url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+<img src="${R}${e.thumbnail}" alt="" loading="lazy"${pressThumbStyle(e)}>
+</a>
+<div class="home-press-body">
+<span class="home-press-src">${pressSrc(e, lang, fallbackSrc)}</span>
+<h3 class="home-press-title"><a href="${e.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+${related ? `<div class="home-press-related">${related}</div>` : ''}
+${cov}
+</div>
+</article>`;
+  }
+
   function pressGridCard(e, lang, fallbackSrc, assetRoot) {
     const R = assetRoot == null ? '' : assetRoot;
     const title = pressTitle(e, lang);
@@ -139,6 +160,7 @@ ${cov}
 
   window.PressRender = {
     pressCard,
+    pressHomeCard,
     pressGridCard,
     pressSrc,
     pressTitle,
