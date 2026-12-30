@@ -516,35 +516,56 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Update active nav link on scroll and tab change
+// Update active nav link (multi-page paths + legacy home scroll/tabs)
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('.content-section');
 
-function updateActiveNav() {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.pageYOffset >= sectionTop - 100) {
-            current = section.getAttribute('id');
-        }
-    });
+function normalizeNavPath(pathname) {
+    const p = String(pathname || '/').replace(/\/$/, '');
+    return p || '/';
+}
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href');
-        const tabName = link.getAttribute('data-tab');
-        
-        if (href === '#home' && current === 'home') {
-            link.classList.add('active');
-        } else if (href === '#tabs-section' && current === 'tabs-section') {
-            // For tabs section, check if the active tab matches this nav link
-            const activeTabButton = document.querySelector('.tab-button.active');
-            if (activeTabButton && activeTabButton.getAttribute('data-tab') === tabName) {
-                link.classList.add('active');
-            }
-        }
-    });
+function updateActiveNav() {
+    const path = normalizeNavPath(window.location.pathname);
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    if (window.pageYOffset >= sectionTop - 100) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove('active');
+    const href = link.getAttribute('href') || '';
+    const tabName = link.getAttribute('data-tab');
+
+    if (href.startsWith('/') && !href.includes('#')) {
+      let linkPath = href;
+      try {
+        linkPath = new URL(href, window.location.origin).pathname;
+      } catch (e) {
+        /* use href as-is */
+      }
+      linkPath = normalizeNavPath(linkPath);
+      const isMatch =
+        path === linkPath ||
+        (linkPath !== '/' && path.startsWith(linkPath + '/'));
+      if (isMatch) {
+        link.classList.add('active');
+      }
+      return;
+    }
+
+    if (href === '#home' && current === 'home') {
+      link.classList.add('active');
+    } else if (href === '#tabs-section' && current === 'tabs-section') {
+      const activeTabButton = document.querySelector('.tab-button.active');
+      if (activeTabButton && activeTabButton.getAttribute('data-tab') === tabName) {
+        link.classList.add('active');
+      }
+    }
+  });
 }
 
 window.addEventListener('scroll', updateActiveNav);

@@ -53,30 +53,6 @@ ${cov ? `<div class="press-feature-cov"><span class="press-feature-cov-label">${
 </article>`;
   }
 
-  function gridCard(e, lang, fallbackSrc) {
-    const R = assetRoot();
-    const title = PR.pressTitle(e, lang);
-    const related = PR.pressRelated(e, lang);
-    const covN = (e.coverage && e.coverage.length) || 0;
-    const cov = covN
-      ? `<details class="press-card-cov"><summary>${PR.pressCovToggle(covN, lang)}</summary>${PR.pressCoveragePanel(e, lang)}</details>`
-      : '';
-    const year = PR.pressYearFromDate(e.date);
-    const yearBadge = year ? `<span class="press-card-year">${year}</span>` : '';
-    return `<article class="press-card">
-<a class="press-card-media" href="${e.url}" target="_blank" rel="noopener noreferrer">
-<img src="${R}${e.thumbnail}" alt="" loading="lazy"${PR.pressThumbStyle(e)}>
-${yearBadge}
-</a>
-<div class="press-card-body">
-<span class="press-card-src">${PR.pressSrc(e, lang, fallbackSrc)}</span>
-<h3 class="press-card-title"><a href="${e.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
-${related ? `<div class="press-card-related">${related}</div>` : ''}
-${cov}
-</div>
-</article>`;
-  }
-
   function render(lang) {
     lang = lang === 'ko' ? 'ko' : 'en';
     document.documentElement.lang = lang;
@@ -106,7 +82,7 @@ ${cov}
     const featured = items[0];
     const rest = items.slice(1);
     const gridHtml = rest
-      .map((e) => gridCard(e, lang, fallbackSrc))
+      .map((e) => PR.pressGridCard(e, lang, fallbackSrc, assetRoot()))
       .join('');
 
     mount.innerHTML = `${featuredCard(featured, lang, fallbackSrc)}${rest.length ? `<div class="press-grid press-grid--archive">${gridHtml}</div>` : ''}`;
