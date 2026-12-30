@@ -1,6 +1,6 @@
 (function(){
-const D=window.SITE_DATA,R='';const PR=(D&&D.profile)||{};
-const PR=window.PressRender;
+const D=window.SITE_DATA,R='';const PROFILE=(D&&D.profile)||{};
+const Press=window.PressRender;
 const T={en:{over:'',name:'Sejeong Bae',sub:'배세정 · 裵勢正',aff:'Combined M.S. &amp; Ph.D. Student, UNIST<br>Ulsan National Institute of Science and Technology<br>IRIS Lab · Advisor Prof. Jungho Im',st:['Peer-reviewed journal articles','Q1 journal articles','Conferences','Awards & honors'],latest:'Latest',news:'News',allNews:'View all news',press:'In the press · External news',pressOver:'In the press',pressHead:'External news',allPress:'View all press',pressAlso:'Also covered by',src:'UNIST News',research:'Research',pubs:'Selected Publications',allPubs:'All publications',pres:'Presentations',confs:'Conferences',allConfs:'All conferences',intl:'International',dom:'Domestic',bg:'Background',edh:'Education &amp; Honors',bio:'Full biography',edu:'Education',grants:'Grants',awards:'Awards &amp; Honors',kinds:{'New paper':'New paper','Poster':'Poster','Talk':'Talk','Award':'Award','Conference':'Conference'},att:'Attended',award:'Award',email:'Email'},
 ko:{name:'배세정',sub:'Sejeong Bae · 裵勢正',aff:'UNIST 석·박사통합과정<br>울산과학기술원<br>IRIS 연구실 · 지도교수 임정호',st:['피어리뷰 학술지 논문','Q1 학술지 논문','학회 발표','수상'],latest:'최신',news:'소식',allNews:'전체 소식',press:'언론 보도 · 외부 뉴스',pressOver:'언론 보도',pressHead:'외부 뉴스',allPress:'언론 보도 전체 보기',pressAlso:'다른 보도',src:'UNIST 뉴스',research:'연구',pubs:'주요 논문',allPubs:'전체 논문',pres:'발표',confs:'학회',allConfs:'전체 학회',intl:'국제',dom:'국내',bg:'이력',edh:'학력 및 수상',bio:'전체 이력',edu:'학력',grants:'연구비',awards:'수상',kinds:{'New paper':'새 논문','Poster':'포스터 발표','Talk':'구두 발표','Award':'수상','Conference':'학회'},att:'참석',award:'수상',email:'이메일'}};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -25,16 +25,16 @@ const N=D.news.slice(0,3);
 const P=D.publications,C=D.conferences;
 const HL=[[P.international.length+P.domestic.length,t.st[0]],[P.international.filter(p=>p.metrics&&+p.metrics.top<=25).length,t.st[1]],[C.international.length+C.domestic.length,t.st[2]],[D.about.awards.length,t.st[3]]];
 const ko=lang==='ko',K=(o,f)=>ko&&o[f+'Ko']?o[f+'Ko']:o[f];
-const EDU=(PR.education||[]).map(e=>[K(e,'period'),K(e,'degree'),K(e,'detail')]);
+const EDU=(PROFILE.education||[]).map(e=>[K(e,'period'),K(e,'degree'),K(e,'detail')]);
 const AW=D.about.awards.map(a=>{const t=ko&&a.titleKo?a.titleKo:a.titleEn;const ev=ko&&a.eventKo?a.eventKo:a.eventEn;const org=ko&&a.orgKo?a.orgKo:a.orgEn;return{year:a.year,t:t||'',o:[ev,org].filter(Boolean).join(' · ')}});
 const metric=h=>(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().replace(/^IF\s*/,'');
 const pressAll=(typeof externalNewsData!=='undefined'?externalNewsData:[]);
 const pressItems=pressAll.slice(0,3);
-const pressCards=PR?pressItems.map(e=>PR.pressCard(e,lang,t.src,R)).join(''):'';
+const pressCards=Press?pressItems.map(e=>Press.pressCard(e,lang,t.src,R)).join(''):'';
 
 m.innerHTML=`
 <div class="hero"><div class="in top"><img src="${R}profile.jpg" alt="Sejeong Bae"><div>
-<p class="over">${K(PR,'overline')||''}</p><h1>${t.name}</h1><p class="ko">${t.sub}</p>
+<p class="over">${K(PROFILE,'overline')||''}</p><h1>${t.name}</h1><p class="ko">${t.sub}</p>
 <p class="aff">${t.aff}</p>
 
 <div class="btns">${L.map(([t,k,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24">${ic[k]}</svg>${t}</a>`).join('')}</div></div></div><div class="in"><div class="hl">${HL.map(([n,l,x])=>`<div><b>${n}${x?`<em>${x}</em>`:''}</b><span>${l}</span></div>`).join('')}</div></div></div>
