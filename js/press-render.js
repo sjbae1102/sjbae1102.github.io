@@ -94,6 +94,49 @@
       .join('')}</div>`;
   }
 
+  function pressHomeCard(e, lang, fallbackSrc, assetRoot) {
+    const R = assetRoot == null ? '' : assetRoot;
+    const title = pressTitle(e, lang);
+    const covN = (e.coverage && e.coverage.length) || 0;
+    const cov = covN
+      ? `<details class="home-press-cov"><summary>${pressCovToggle(covN, lang)}</summary>${pressCoveragePanel(e, lang)}</details>`
+      : '';
+    return `<article class="home-press-card">
+<a class="home-press-thumb" href="${e.url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+<img src="${R}${e.thumbnail}" alt="" loading="lazy"${pressThumbStyle(e)}>
+</a>
+<div class="home-press-body">
+<span class="home-press-src">${pressSrc(e, lang, fallbackSrc)}</span>
+<h3 class="home-press-title"><a href="${e.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+${cov}
+</div>
+</article>`;
+  }
+
+  function pressGridCard(e, lang, fallbackSrc, assetRoot) {
+    const R = assetRoot == null ? '' : assetRoot;
+    const title = pressTitle(e, lang);
+    const related = pressRelated(e, lang);
+    const covN = (e.coverage && e.coverage.length) || 0;
+    const cov = covN
+      ? `<details class="press-card-cov"><summary>${pressCovToggle(covN, lang)}</summary>${pressCoveragePanel(e, lang)}</details>`
+      : '';
+    const year = pressYearFromDate(e.date);
+    const yearBadge = year ? `<span class="press-card-year">${year}</span>` : '';
+    return `<article class="press-card">
+<a class="press-card-media" href="${e.url}" target="_blank" rel="noopener noreferrer">
+<img src="${R}${e.thumbnail}" alt="" loading="lazy"${pressThumbStyle(e)}>
+${yearBadge}
+</a>
+<div class="press-card-body">
+<span class="press-card-src">${pressSrc(e, lang, fallbackSrc)}</span>
+<h3 class="press-card-title"><a href="${e.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+${related ? `<div class="press-card-related">${related}</div>` : ''}
+${cov}
+</div>
+</article>`;
+  }
+
   function computePressStats(items) {
     const stories = (items || []).length;
     let outlets = 0;
@@ -115,6 +158,8 @@
 
   window.PressRender = {
     pressCard,
+    pressHomeCard,
+    pressGridCard,
     pressSrc,
     pressTitle,
     pressRelated,

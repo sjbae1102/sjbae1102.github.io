@@ -25,7 +25,8 @@ h2{font-size:32px;letter-spacing:-.025em;font-weight:700;margin:0;line-height:1.
 .row:hover{background:var(--surface)}.row:hover .ar{color:var(--g);transform:translateX(2px)}
 .row .th{width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--ph);border:1px solid var(--line)}.row .th img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .row h3{font-size:16px;font-weight:600;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.row>div{min-width:0;max-width:760px}.row p{font-size:14px;color:var(--t3);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row>div{min-width:0;max-width:none}.row p{font-size:14px;color:var(--t3);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row h3{-webkit-line-clamp:3;max-height:none}
 .ar{color:var(--t3);transition:transform .2s,color .2s;font-size:18px}
 .pubs{border-top:1px solid var(--t)}
 .pub{display:grid;grid-template-columns:112px 72px 1fr 24px;gap:24px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -89,6 +90,25 @@ h2{font-size:32px;letter-spacing:-.025em;font-weight:700;margin:0;line-height:1.
 .home-v3 .ce.ce--conf .ce-conf-body{min-width:0}
 .home-v3 .ce.ce--conf h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;line-height:1.4;font-size:16px}
 .sub2{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:0 0 16px}
+.home-v3 .home-section--press{padding-top:56px}
+.home-v3 .home-section--press .sh{margin-bottom:20px}
+.home-v3 .home-press-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0;width:100%;border-top:1px solid var(--t);padding-top:4px}
+.home-v3 .home-press-card{display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:start;padding:12px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);min-width:0;transition:border-color .2s,background .2s}
+.home-v3 .home-press-card:hover{border-color:color-mix(in srgb,var(--g) 28%,var(--line));background:color-mix(in srgb,var(--surface) 96%,var(--g))}
+.home-v3 .home-press-thumb{display:block;width:108px;height:72px;border-radius:8px;overflow:hidden;background:var(--ph);border:1px solid var(--line)}
+.home-v3 .home-press-thumb img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+.home-v3 .home-press-body{min-width:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.home-v3 .home-press-src{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:.05em;line-height:1.3}
+.home-v3 .home-press-title{margin:0;font-size:13px;line-height:1.4;font-weight:600;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-v3 .home-press-title a{color:var(--t);text-decoration:none}
+.home-v3 .home-press-title a:hover{color:var(--g)}
+.home-v3 .home-press-cov{margin:2px 0 0}
+.home-v3 .home-press-cov summary{list-style:none;cursor:pointer;font-size:10px;font-weight:500;color:var(--t3);user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-v3 .home-press-cov summary::-webkit-details-marker{display:none}
+.home-v3 .home-press-cov .pc-cov-panel{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-height:88px;overflow-y:auto}
+.home-v3 .home-press-cov .pc-cov-chip{font-size:9px;padding:2px 7px}
+@media(max-width:980px){.home-v3 .home-press-row{grid-template-columns:1fr;gap:8px}}
+@media(max-width:640px){.home-v3 .home-press-card{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 8px}.home-v3 .home-press-thumb{width:96px;height:64px}}
 @media(max-width:860px){.hl{grid-template-columns:1fr 1fr}.hl div:nth-child(3){border-left:0;padding-left:0}.hl div:nth-child(n+3){border-top:1px solid var(--line)}.hl div{padding:24px 0 24px 14px}.hl span{font-size:12.5px;line-height:1.4}.hl b em{display:block;width:fit-content;margin:8px 0 0;font-size:11.5px;padding:2px 8px}.hl b{font-size:32px}
 .split,.two{grid-template-columns:1fr;gap:56px}.split .row{grid-template-columns:64px 1fr;gap:16px}
 .home-v3 .ce.ce--conf{grid-template-columns:1fr;gap:4px;padding:9px 0}
