@@ -53,7 +53,7 @@ ${cov ? `<div class="press-feature-cov"><span class="press-feature-cov-label">${
 </article>`;
   }
 
-  function gridCard(e, lang, fallbackSrc, showYear) {
+  function gridCard(e, lang, fallbackSrc) {
     const R = assetRoot();
     const title = PR.pressTitle(e, lang);
     const related = PR.pressRelated(e, lang);
@@ -62,9 +62,7 @@ ${cov ? `<div class="press-feature-cov"><span class="press-feature-cov-label">${
       ? `<details class="press-card-cov"><summary>${PR.pressCovToggle(covN, lang)}</summary>${PR.pressCoveragePanel(e, lang)}</details>`
       : '';
     const year = PR.pressYearFromDate(e.date);
-    const yearBadge = showYear
-      ? `<span class="press-card-year">${year}</span>`
-      : '';
+    const yearBadge = year ? `<span class="press-card-year">${year}</span>` : '';
     return `<article class="press-card">
 <a class="press-card-media" href="${e.url}" target="_blank" rel="noopener noreferrer">
 <img src="${R}${e.thumbnail}" alt="" loading="lazy"${PR.pressThumbStyle(e)}>
@@ -107,24 +105,11 @@ ${cov}
 
     const featured = items[0];
     const rest = items.slice(1);
-    const { years, byYear } = PR.groupPressByYear(rest);
-
-    const gridHtml = years
-      .map((y) => {
-        const yearItems = byYear.get(y) || [];
-        let yearShown = false;
-        const cards = yearItems
-          .map((e) => {
-            const showYear = !yearShown;
-            yearShown = true;
-            return gridCard(e, lang, fallbackSrc, showYear);
-          })
-          .join('');
-        return `<div class="press-year-block" data-year="${y}"><div class="press-grid">${cards}</div></div>`;
-      })
+    const gridHtml = rest
+      .map((e) => gridCard(e, lang, fallbackSrc))
       .join('');
 
-    mount.innerHTML = `${featuredCard(featured, lang, fallbackSrc)}${rest.length ? `<div class="press-archive-grid">${gridHtml}</div>` : ''}`;
+    mount.innerHTML = `${featuredCard(featured, lang, fallbackSrc)}${rest.length ? `<div class="press-grid press-grid--archive">${gridHtml}</div>` : ''}`;
   }
 
   window.PressPage = { render };

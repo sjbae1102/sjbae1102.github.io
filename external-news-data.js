@@ -106,6 +106,8 @@ const externalNewsData = [
     {
         url: 'https://www.unist.ac.kr/unist/center/community.do?mode=view&articleNo=312454',
         title: '“산사태 피해, 위성으로 한눈에” UNIST 대학원생, 스페이스 해커톤 대상',
+        titleEn:
+            '“Landslide damage at a glance from space” — UNIST graduate student wins 2026 Space Hackathon grand prize',
         thumbnail: 'external-news/space-hackathon-2026-unist.jpg',
         outlet: 'UNIST News Center',
         outletKo: 'UNIST 뉴스센터',
@@ -156,6 +158,7 @@ const externalNewsData = [
     {
         url: 'https://web.archive.org/web/20260117134945/https://news.unist.ac.kr/kor/20250601/',
         title: '[UNIST뉴스] 시간 단위로 광합성량을 예측하는 AI 모델 개발',
+        titleEn: 'AI model developed to predict photosynthesis on an hourly basis',
         thumbnail: 'external-news/unist-news1.jpg',
         outlet: 'UNIST News',
         outletKo: 'UNIST 뉴스',
@@ -191,6 +194,8 @@ const externalNewsData = [
     {
         url: 'https://web.archive.org/web/20260415201108/https://news.unist.ac.kr/kor/20241213-2/',
         title: '[UNIST뉴스] 임정호 교수팀, 환경·인공지능 연구로 수상 릴레이',
+        titleEn:
+            "Prof. Jungho Im's team on an award streak in environmental and AI research",
         thumbnail: 'external-news/unist-news2.jpg',
         outlet: 'UNIST News',
         outletKo: 'UNIST 뉴스',
