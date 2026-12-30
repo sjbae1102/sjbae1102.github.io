@@ -19,6 +19,10 @@ body{background:var(--bg) !important}
 .lang-btn.active{color:var(--g) !important;font-weight:700 !important}
 .lang-separator{text-align:center;color:var(--line)}
 .nav-menu .nav-link{display:inline-block;min-width:72px;text-align:center}
+@media(max-width:1180px){
+.navbar .nav-menu{gap:1.15rem}
+.nav-menu .nav-link{min-width:60px;padding:0.3rem 0.35rem;font-size:0.88rem;letter-spacing:-0.01em}
+}
 @media(max-width:768px){.nav-menu .nav-link{display:flex !important;min-width:0 !important;text-align:left !important}}
 
 

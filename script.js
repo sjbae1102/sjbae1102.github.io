@@ -5,6 +5,7 @@ const translations = {
             home: 'Home',
             about: 'Biography',
             news: 'News',
+            press: 'Press',
             publications: 'Publications',
             conference: 'Conference',
             others: 'Others'
@@ -109,6 +110,7 @@ const translations = {
             home: '홈',
             about: '소개',
             news: '소식',
+            press: '언론 보도',
             publications: '논문',
             conference: '학회',
             others: '기타'
