@@ -1,0 +1,84 @@
+/**
+ * Shared external-news / press card rendering (home + /press/).
+ */
+(function () {
+  'use strict';
+
+  function pressYearFromDate(dateStr) {
+    const m = String(dateStr || '').match(/^(20\d{2})/);
+    return m ? m[1] : '';
+  }
+
+  function pressSrc(e, lang, fallbackSrc) {
+    const o =
+      lang === 'ko' ? e.outletKo || e.outlet : e.outlet || e.outletKo;
+    const lab = o || fallbackSrc || 'UNIST News';
+    return e.date ? `${lab} · ${e.date}` : lab;
+  }
+
+  function pressCovToggle(n, lang) {
+    return lang === 'ko' ? `외 ${n}개 매체 보도` : `+${n} more coverage`;
+  }
+
+  function pressTitle(e, lang) {
+    const raw =
+      lang === 'ko'
+        ? e.title
+        : e.titleEn || e.title.replace(/^\[UNIST뉴스\]\s*/, '');
+    return String(raw || '').replace(/^\[UNIST뉴스\]\s*/, '');
+  }
+
+  function pressRelated(e, lang) {
+    if (!e.relatedLink) return '';
+    const href = e.relatedLink.href || e.relatedLink.url;
+    if (!href) return '';
+    const label =
+      lang === 'ko'
+        ? e.relatedLink.labelKo || e.relatedLink.label
+        : e.relatedLink.labelEn || e.relatedLink.label;
+    if (!label) return '';
+    const external = /^https?:\/\//i.test(href);
+    return `<a class="pc-related" href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label} →</a>`;
+  }
+
+  function pressCard(e, lang, fallbackSrc, assetRoot) {
+    const R = assetRoot == null ? '' : assetRoot;
+    const title = pressTitle(e, lang);
+    const covN = (e.coverage && e.coverage.length) || 0;
+    const cov = covN
+      ? `<details class="pc-cov"><summary class="pc-cov-toggle">${pressCovToggle(covN, lang)}</summary><div class="pc-cov-panel">${e.coverage
+          .map(
+            (c) =>
+              `<a class="pc-cov-chip" href="${c.url}" target="_blank" rel="noopener">${lang === 'ko' ? c.outletKo || c.outlet : c.outlet || c.outletKo}</a>`
+          )
+          .join('')}</div></details>`
+      : '';
+    const related = pressRelated(e, lang);
+    const relatedWrap = related
+      ? `<div class="pc-related-wrap">${related}</div>`
+      : '';
+    return `<div class="pc"><a class="pc-main" href="${e.url}" target="_blank" rel="noopener noreferrer"><div class="im"><img src="${R}${e.thumbnail}" alt=""></div><div class="pc-body"><span class="date pc-src">${pressSrc(e, lang, fallbackSrc)}</span><h3>${title}</h3></div></a>${relatedWrap}${cov}</div>`;
+  }
+
+  function groupPressByYear(items) {
+    const years = [];
+    const byYear = new Map();
+    (items || []).forEach((item) => {
+      const y = pressYearFromDate(item.date);
+      if (!byYear.has(y)) {
+        byYear.set(y, []);
+        years.push(y);
+      }
+      byYear.get(y).push(item);
+    });
+    return { years, byYear };
+  }
+
+  window.PressRender = {
+    pressCard,
+    pressSrc,
+    pressTitle,
+    groupPressByYear,
+    pressYearFromDate,
+  };
+})();
