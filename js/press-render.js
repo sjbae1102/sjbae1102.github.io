@@ -77,10 +77,51 @@
     return { years, byYear };
   }
 
+  function pressThumbStyle(e) {
+    return e.thumbnailObjectPosition
+      ? ` style="object-position:${e.thumbnailObjectPosition}"`
+      : '';
+  }
+
+  function pressCoveragePanel(e, lang) {
+    const list = e.coverage || [];
+    if (!list.length) return '';
+    return `<div class="pc-cov-panel">${list
+      .map(
+        (c) =>
+          `<a class="pc-cov-chip" href="${c.url}" target="_blank" rel="noopener noreferrer">${lang === 'ko' ? c.outletKo || c.outlet : c.outlet || c.outletKo}</a>`
+      )
+      .join('')}</div>`;
+  }
+
+  function computePressStats(items) {
+    const stories = (items || []).length;
+    let outlets = 0;
+    const years = [];
+    (items || []).forEach((e) => {
+      outlets += 1 + (e.coverage ? e.coverage.length : 0);
+      const y = pressYearFromDate(e.date);
+      if (y) years.push(Number(y));
+    });
+    years.sort((a, b) => a - b);
+    const range =
+      years.length > 1
+        ? `${years[0]}–${years[years.length - 1]}`
+        : years.length
+          ? String(years[0])
+          : '';
+    return { stories, outlets, range };
+  }
+
   window.PressRender = {
     pressCard,
     pressSrc,
     pressTitle,
+    pressRelated,
+    pressCovToggle,
+    pressCoveragePanel,
+    pressThumbStyle,
+    computePressStats,
     groupPressByYear,
     pressYearFromDate,
   };
